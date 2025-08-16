@@ -1,0 +1,13 @@
+==========================
+11 May, 2017 - Version 1.1
+==========================
+
+-----------------------------------------------------------------------
+Backup your theme/style folder and files before applying these updates.
+-----------------------------------------------------------------------
+
+*. Fixed IE 11 Issue
+
+    *. Replace the following file
+
+        *. /style.css

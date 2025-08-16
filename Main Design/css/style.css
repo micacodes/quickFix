@@ -1,0 +1,1086 @@
+/*
+ * =============================================
+ * QuickFix - Refactored Main Stylesheet
+ * Version: 2.0 (Bootstrap 5)
+ * Author: Your Name (Refactored by AI Assistant)
+ * =============================================
+ *
+ * TABLE OF CONTENTS
+ * -----------------
+ * 1.  VARIABLES & THEME SETUP
+ * 2.  GENERAL & RESET STYLES
+ * 3.  BOOTSTRAP COMPONENT OVERRIDES
+ * 4.  HEADER & NAVIGATION
+ * 5.  HERO / BANNER SECTION
+ * 6.  SECTION STYLES (APPOINTMENT, SERVICES, ETC.)
+ * 7.  FOOTER
+ * 8.  HELPER & UTILITY CLASSES
+ * 9.  RESPONSIVE STYLES
+ * =============================================
+ */
+
+/*
+ * -------------------------------------------
+ * 1. VARIABLES & THEME SETUP
+ * -------------------------------------------
+ * Central place to control theme colors, fonts, and more.
+ */
+
+/*
+ * -------------------------------------------
+ * 1. VARIABLES & THEME SETUP
+ * -------------------------------------------
+ */
+
+:root {
+  /* Theme Colors - NEW "Modern Tech Blue" Palette */
+  --qf-primary: #0d6efd;      /* A modern, trustworthy Bootstrap blue */
+  --qf-secondary: #6c757d;    /* A standard gray for accents */
+  --qf-dark: #212529;         /* A slightly softer black for text and backgrounds */
+  --qf-light-gray: #f8f9fa;   /* A very light gray for section backgrounds */
+  --qf-gray: #e9ecef;         /* A standard light gray */
+  --qf-text-color: #495057;   /* Softer than pure black for body text */
+  --qf-heading-color: #212529;
+
+  /* Bootstrap 5 Color Overrides */
+  --bs-primary: var(--qf-primary);
+  --bs-primary-rgb: 13, 110, 253;
+  --bs-secondary: var(--qf-secondary);
+  --bs-dark: var(--qf-dark);
+  --bs-dark-rgb: 33, 37, 41;
+  --bs-body-color: var(--qf-text-color);
+  --bs-body-bg: #ffffff;
+  --bs-link-hover-color: #0a58ca; /* A darker blue for link hover */
+  --bs-link-color-rgb: var(--bs-primary-rgb);
+    
+  /* Fonts */
+  --bs-font-sans-serif: "Source Sans Pro", sans-serif;
+  --qf-font-heading: "Montserrat", sans-serif;
+}
+
+/*
+ * -------------------------------------------
+ * 2. GENERAL & RESET STYLES
+ * -------------------------------------------
+ */
+
+body {
+  font-weight: 400;
+  word-wrap: break-word;
+  font-size: 1rem; /* 16px base */
+  line-height: 1.6;
+}
+
+h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
+  font-family: var(--qf-font-heading);
+  font-weight: 500;
+  color: var(--qf-heading-color);
+}
+
+a {
+  text-decoration: none;
+  color: var(--qf-text-color);
+  transition: color 0.25s ease-in-out;
+}
+
+::selection {
+  color: #fff;
+  background-color: var(--qf-primary);
+}
+
+.bg-light-gray {
+  background-color: var(--qf-light-gray);
+}
+.bg-dark-gray {
+  background-color: var(--qf-gray);
+}
+
+
+/*
+ * -------------------------------------------
+ * 3. BOOTSTRAP COMPONENT OVERRIDES
+ * -------------------------------------------
+ */
+
+.btn {
+  border-radius: 20px;
+  font-weight: 600;
+  padding: 0.5rem 1.875rem;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: #d97f16; /* A slightly darker shade for hover */
+  --bs-btn-hover-border-color: #d97f16;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: var(--bs-primary);
+    --bs-btn-hover-border-color: var(--bs-primary);
+}
+
+/* Custom form control to match the original "underline" style */
+.form-control {
+    border: none;
+    border-radius: 0;
+    border-bottom: 1px solid #eee;
+    padding: 0.5rem 0;
+    box-shadow: none !important; /* Important to override BS5 focus shadow */
+}
+
+.form-control:focus {
+    border-color: var(--qf-primary);
+}
+
+/*
+ * -------------------------------------------
+ * 4. HEADER & NAVIGATION
+ * -------------------------------------------
+ */
+
+.header-topbar a {
+    transition: color 0.2s ease;
+}
+.header-topbar a:hover {
+    color: #fff !important;
+}
+
+.header-contact-bar .text-primary {
+    color: var(--qf-primary) !important;
+}
+
+/* Sticky Navbar */
+.sticky-top {
+    transition: box-shadow 0.3s ease-in-out;
+}
+body.is-scrolling .sticky-top {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255,255,255,.75);
+    font-family: var(--qf-font-heading);
+    font-size: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+.navbar-dark .navbar-nav .nav-link.active,
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: #fff;
+}
+
+.dropdown-menu {
+    border-radius: 0;
+    border: 1px solid #eee;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-item {
+    padding: 0.5rem 1rem;
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: var(--qf-primary);
+    color: #fff;
+}
+
+
+/*
+ * -------------------------------------------
+ * 5. HERO / BANNER SECTION
+ * -------------------------------------------
+ */
+
+.banner-section {
+    position: relative;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    color: white;
+    padding: 6rem 0; /* Fallback padding */
+}
+
+.banner-section h1,
+.banner-section .lead {
+    color: #fff;
+}
+
+
+/* Add a dark overlay */
+.banner-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+/* Ensure content is above the overlay */
+.banner-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.banner-section .display-4 {
+    line-height: 1.2;
+}
+
+.banner-section .text-primary {
+    color: var(--qf-primary) !important;
+}
+
+
+/* Quote Form Styling */
+.banner-section form {
+    color: var(--qf-text-color);
+}
+.banner-section form .form-control {
+    background-color: #fff;
+}
+.banner-section form .form-control#quoteFile {
+    border: 1px solid #eee;
+    padding: 0.5rem;
+}
+
+.banner-content .highlight {
+    color: #fff;
+    font-weight: 700;
+}
+
+/*
+ * -------------------------------------------
+ * 6. SECTION STYLES (APPOINTMENT, SERVICES, ETC.)
+ * -------------------------------------------
+ */
+
+.section--title {
+    position: relative;
+    margin-bottom: 5rem;
+    padding-bottom: 1rem;
+    text-align: center;
+}
+.section--title h2 {
+    margin-bottom: 0;
+}
+.section--title h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 2px;
+    background-color: var(--qf-primary);
+}
+.section--title p {
+    color: #999;
+}
+
+/* Placeholder styles for future JS components */
+/* TODO: Add styles for gallery filter (Isotope/Shuffle.js) */
+/* TODO: Add styles for expert slider (Swiper.js/Tiny-slider) */
+
+
+/*
+ * -------------------------------------------
+ * 7. FOOTER (Revised for a slim, attractive look)
+ * -------------------------------------------
+ */
+.footer-section {
+    font-size: 0.95rem;
+}
+
+.footer-section h5 {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.footer-links li {
+    margin-bottom: 0.6rem;
+}
+
+.footer-links a {
+    color: var(--bs-white-50);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--bs-white);
+    padding-left: 4px;
+}
+
+.footer-section .form-control {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 50rem 0 0 50rem; /* pill shape */
+}
+.footer-section .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.footer-section .input-group .btn {
+    border-radius: 0 50rem 50rem 0; /* pill shape */
+}
+
+/* Sub-Footer Divider and Layout */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+    font-size: 0.9rem;
+    color: var(--bs-white-50);
+}
+
+.footer-social .btn-floating {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.footer-social .btn-floating:hover {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/*
+ * -------------------------------------------
+ * 8. UTILITY CLASSES
+ * -------------------------------------------
+ */
+
+/* Back to Top Button */
+.back-to-top-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1030;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s, background-color 0.3s;
+}
+
+body.is-scrolling .back-to-top-btn {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+
+/* Preloader (Functionality to be added via JS) */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999;
+    background-color: var(--qf-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* Add a spinner animation for the preloader if desired */
+
+
+/*
+ * -------------------------------------------
+ * 9. RESPONSIVE STYLES (MERGED)
+ * -------------------------------------------
+ */
+
+ /*
+ * -------------------------------------------
+ * 9. FULL HEADER & MEGA MENU STYLES
+ * -------------------------------------------
+ */
+
+.header-topbar a { color: var(--bs-white-50); transition: color 0.2s ease; }
+.header-topbar a:hover { color: #fff !important; }
+
+.header-navbar-top .text-primary { color: var(--bs-primary) !important; }
+
+.header-navbar { border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+.navbar-dark .form-control { background-color: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+.navbar-dark .form-control::placeholder { color: rgba(255, 255, 255, 0.6); }
+
+/* Mega Menu Styling */
+.dropdown-megamenu { position: static; }
+.megamenu {
+    padding: 1.5rem;
+    width: 100%;
+    left: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+}
+.megamenu a.dropdown-item {
+    padding: .5rem 1rem;
+    transition: all .2s ease-in-out;
+}
+.megamenu a.dropdown-item:hover {
+    color: var(--bs-primary);
+    background-color: transparent;
+    padding-left: 1.25rem;
+}
+
+/*
+ * -------------------------------------------
+ * 10. ABOUT PAGE SPECIFIC STYLES (CORRECTED)
+ * -------------------------------------------
+ */
+
+/* Page Header */
+.page-header { padding-top: 80px; padding-bottom: 80px; background-size: cover; background-position: center; position: relative; }
+.page-header::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); }
+.page-header .container { position: relative; z-index: 2; }
+.breadcrumb { font-size: 1rem; background-color: rgba(0, 0, 0, 0.2); display: inline-block; padding: 0.5rem 1.5rem; border-radius: 50rem; }
+.breadcrumb-item a { color: rgba(255, 255, 255, 0.8); text-decoration: none; }
+.breadcrumb-item a:hover { color: #fff; }
+.breadcrumb-item.active { color: #fff; font-weight: 600; }
+.breadcrumb-item+.breadcrumb-item::before { color: rgba(255, 255, 255, 0.5); }
+
+/* About Gallery */
+.about-gallery-video { position: relative; cursor: pointer; }
+.about-gallery-video .play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; background-color: rgba(255, 255, 255, 0.9); color: var(--bs-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.3s ease; }
+.about-gallery-video:hover .play-btn { transform: translate(-50%, -50%) scale(1.1); background-color: #fff; }
+
+/* Counter Section */
+.counter-section { position: relative; background-size: cover; background-position: center; background-attachment: fixed; }
+.counter-section-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(13, 110, 253, 0.85); }
+.counter-section p { font-weight: 600; color: rgba(255, 255, 255, 0.8); }
+
+/* Experts Section & Navigation */
+.team-card { background-color: #fff; border-radius: 0.5rem; border: 1px solid var(--qf-gray); padding: 1.5rem; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.team-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07); }
+.team-img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+.experts-slider { padding-bottom: 2rem; }
+.experts-nav button, .experts-nav a { font-weight: 600; }
+
+/* CTA Section */
+.cta-section { background-color: var(--qf-gray); }
+
+/*
+ * -------------------------------------------
+ * 11. ORIGINAL FOOTER LAYOUT
+ * -------------------------------------------
+ */
+
+.footer-section { overflow: hidden; } /* Prevents horizontal scrollbar */
+.footer-about { min-height: 100%; }
+.footer-links a { color: var(--bs-white-50); text-decoration: none; position: relative; transition: all .2s ease-in-out; }
+.footer-links a:hover { color: #fff; padding-left: 20px; }
+.footer-links a::before { content: "\F285"; /* Bootstrap Icon Chevron Right */ font-family: 'bootstrap-icons'; position: absolute; left: 0; top: 1px; opacity: 0; transition: opacity .2s ease-in-out; }
+.footer-links a:hover::before { opacity: 1; }
+.footer-section .form-control { background-color: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); color: white; }
+.footer-section .form-control::placeholder { color: rgba(255, 255, 255, 0.5); }
+
+/*
+ * -------------------------------------------
+ * 12. PRICING PAGE SPECIFIC STYLES
+ * -------------------------------------------
+ */
+
+/* Pricing Sidebar Navigation */
+.pricing-sidebar .nav-pills .nav-link {
+    padding: 0.75rem 1.25rem;
+    color: var(--qf-text-color);
+    border: none;
+    border-left: 3px solid transparent;
+    border-radius: 0;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.pricing-sidebar .nav-pills .nav-link:hover {
+    background-color: var(--qf-light-gray);
+}
+.pricing-sidebar .nav-pills .nav-link.active {
+    color: var(--bs-primary);
+    background-color: #e7f1ff; /* A light blue background for active item */
+    border-left-color: var(--bs-primary);
+}
+
+/* Pricing Tables */
+.pricing-table {
+    border: 1px solid var(--qf-gray);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+.pricing-table-title {
+    background-color: var(--qf-light-gray);
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--qf-gray);
+}
+.pricing-table .list-group-item {
+    padding: 0.8rem 1.25rem;
+}
+.pricing-table .list-group-item i {
+    color: var(--bs-primary);
+    vertical-align: middle;
+    font-size: 1.1rem;
+}
+
+/* Appointment Section */
+.appointment-form .form-control {
+    border-radius: 0.25rem;
+    border: 1px solid var(--qf-gray);
+    padding: 0.5rem 1rem;
+}
+.appointment-item h6 {
+    color: #999;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.appointment-item p {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+/* Gallery Section */
+.gallery-filter-nav .nav-link {
+    color: var(--qf-text-color);
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    margin: 0 0.5rem;
+    padding: 0.5rem 1rem;
+}
+.gallery-filter-nav .nav-link.active {
+    color: var(--bs-primary);
+    border-bottom-color: var(--bs-primary);
+}
+.gallery-link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+}
+.gallery-link .gallery-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    color: #fff;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+.gallery-link:hover .gallery-info {
+    opacity: 1;
+    transform: translateY(0);
+}
+.gallery-link .gallery-info h5 {
+    color: #fff;
+    margin-bottom: 0.25rem;
+}
+.gallery-link .gallery-info p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 0;
+}
+
+/*
+ * -------------------------------------------
+ * 12. PRICING PAGE SPECIFIC STYLES
+ * -------------------------------------------
+ */
+
+/* Pricing Sidebar Navigation */
+.pricing-sidebar .nav-pills .nav-link {
+    padding: 0.75rem 1.25rem;
+    color: var(--qf-text-color);
+    border: none;
+    border-left: 3px solid transparent;
+    border-radius: 0;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.pricing-sidebar .nav-pills .nav-link:hover {
+    background-color: var(--qf-light-gray);
+}
+.pricing-sidebar .nav-pills .nav-link.active {
+    color: var(--bs-primary);
+    background-color: #e7f1ff; /* A light blue background for active item */
+    border-left-color: var(--bs-primary);
+}
+
+/* Pricing Tables */
+.pricing-table {
+    border: 1px solid var(--qf-gray);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+.pricing-table-title {
+    background-color: var(--qf-light-gray);
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--qf-gray);
+}
+.pricing-table .list-group-item {
+    padding: 0.8rem 1.25rem;
+}
+.pricing-table .list-group-item i {
+    color: var(--bs-primary);
+    vertical-align: middle;
+    font-size: 1.1rem;
+}
+
+/* Appointment Section */
+.appointment-form .form-control {
+    border-radius: 0.25rem;
+    border: 1px solid var(--qf-gray);
+    padding: 0.5rem 1rem;
+}
+.appointment-item h6 {
+    color: #999;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.appointment-item p {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+/* Gallery Section */
+.gallery-filter-nav .nav-link {
+    color: var(--qf-text-color);
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    margin: 0 0.5rem;
+    padding: 0.5rem 1rem;
+}
+.gallery-filter-nav .nav-link.active,
+.gallery-filter-nav .nav-link:hover {
+    color: var(--bs-primary);
+    border-bottom-color: var(--bs-primary);
+}
+.gallery-link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+}
+.gallery-link .gallery-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    color: #fff;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+.gallery-link:hover .gallery-info {
+    opacity: 1;
+    transform: translateY(0);
+}
+.gallery-link .gallery-info h5 {
+    color: #fff;
+    margin-bottom: 0.25rem;
+}
+.gallery-link .gallery-info p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 0;
+}
+
+/*
+ * -------------------------------------------
+ * 13. SERVICES PAGE SPECIFIC STYLES
+ * -------------------------------------------
+ */
+
+/* Service Cards */
+.service-card {
+    border: 1px solid var(--qf-gray);
+    border-radius: 0.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+.service-card .card-img-top {
+    border-bottom: 1px solid var(--qf-gray);
+}
+.service-card .card-title {
+    font-weight: 700;
+}
+.service-card .card-text {
+    color: var(--qf-text-color);
+    font-size: 0.95rem;
+}
+
+/* Testimonial Section */
+.testimonial-section {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+.testimonial-section-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(33, 37, 41, 0.8); /* Dark overlay */
+}
+.testimonial-slider .swiper-pagination-bullet {
+    background-color: rgba(255,255,255,0.5);
+    width: 10px;
+    height: 10px;
+}
+.testimonial-slider .swiper-pagination-bullet-active {
+    background-color: #fff;
+}
+
+/*
+ * -------------------------------------------
+ * 14. CONTACT PAGE SPECIFIC STYLES
+ * -------------------------------------------
+ */
+
+.contact-info-list i {
+    flex-shrink: 0; /* Prevents icons from shrinking */
+    width: 24px;   /* Aligns the text nicely */
+}
+
+.contact-form .form-control {
+    border-radius: 0.25rem;
+    border: 1px solid var(--qf-gray);
+    padding: 0.5rem 1rem;
+}
+
+/*
+ * -------------------------------------------
+ * 15. SHOP PAGE SPECIFIC STYLES
+ * -------------------------------------------
+ */
+
+.product-card {
+    border: 1px solid var(--qf-gray);
+    border-radius: 0.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+.product-image-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-actions {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.3s ease;
+}
+
+.product-card:hover .product-actions {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.product-actions .btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-rating {
+    color: #ffc107; /* Bootstrap yellow for stars */
+    font-size: 0.8rem;
+}
+
+.product-price .text-primary {
+    color: var(--bs-primary) !important;
+}
+
+.pagination .page-link {
+    color: var(--bs-primary);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+/*
+ * -------------------------------------------
+ * 16. SHOP DETAILS PAGE STYLES
+ * -------------------------------------------
+ */
+
+.product-thumb {
+    display: block;
+    width: 25%;
+    padding: 0 5px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 0.25rem;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+}
+
+.product-thumb:first-child { padding-left: 0; }
+.product-thumb:last-child { padding-right: 0; }
+
+.product-thumb:hover,
+.product-thumb.active {
+    border-color: var(--bs-primary);
+    opacity: 1;
+}
+
+.product-details-tabs .nav-tabs {
+    border-bottom-color: var(--qf-gray);
+}
+
+.product-details-tabs .nav-tabs .nav-link {
+    color: var(--qf-text-color);
+    border-color: transparent;
+    border-bottom-color: transparent;
+}
+
+.product-details-tabs .nav-tabs .nav-link.active {
+    color: var(--bs-primary);
+    border-color: var(--qf-gray);
+    border-bottom-color: #fff;
+    font-weight: 600;
+}
+
+.review-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
+
+.product-rating-form i {
+    font-size: 1.25rem;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+.product-rating-form i:hover,
+.product-rating-form i.selected {
+    color: #ffc107;
+}
+
+/* Sidebar Widgets */
+.sidebar .widget {
+    background-color: #fff;
+    border: 1px solid var(--qf-gray);
+}
+.sidebar .widget-title {
+    font-size: 1.2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--qf-gray);
+    margin-bottom: 1rem;
+}
+.sidebar .widget-list .list-group-item {
+    border: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+.sidebar .widget-list a {
+    text-decoration: none;
+    color: var(--qf-text-color);
+    font-weight: 600;
+}
+.sidebar .widget-list a:hover {
+    color: var(--bs-primary);
+}
+.sidebar .tag-cloud .badge {
+    text-decoration: none;
+    margin: 2px;
+    padding: 0.4em 0.8em;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.sidebar .tag-cloud .badge:hover {
+    background-color: var(--qf-dark);
+    color: #fff;
+}
+
+/*
+ * -------------------------------------------
+ * 17. CART PAGE STYLES
+ * -------------------------------------------
+ */
+
+.cart-table {
+    min-width: 700px; /* Ensures table looks good on medium screens before stacking */
+    font-size: 1rem;
+}
+
+.cart-table thead {
+    border-bottom: 2px solid var(--qf-dark);
+}
+
+.cart-table th {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    color: var(--qf-dark);
+}
+
+.cart-table tbody tr td {
+    vertical-align: middle;
+}
+
+.cart-table .form-control {
+    border-radius: 0.25rem;
+    border: 1px solid var(--qf-gray);
+    padding: 0.5rem 1rem;
+}
+
+
+/*
+ * -------------------------------------------
+ * 18. CHECKOUT PAGE STYLES
+ * -------------------------------------------
+ */
+
+.accordion-button:not(.collapsed) {
+    color: var(--bs-primary);
+    background-color: #e7f1ff;
+}
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+.accordion-item {
+    background-color: var(--qf-light-gray);
+    border-color: var(--qf-gray);
+}
+
+.checkout-section .form-control,
+.checkout-section .form-select {
+    border-radius: 0.25rem;
+    border: 1px solid var(--qf-gray);
+    padding: 0.5rem 1rem;
+}
+.checkout-section .form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/*
+ * -------------------------------------------
+ * 19. BLOG DETAILS PAGE STYLES
+ * -------------------------------------------
+ */
+.blog-post .post-meta a {
+    text-decoration: none;
+    color: var(--qf-text-color);
+    font-weight: 600;
+}
+.blog-post .post-meta a:hover {
+    color: var(--bs-primary);
+}
+
+.comment-form .form-control,
+.comment-form .form-select {
+    border-radius: 0.25rem;
+    border: 1px solid var(--qf-gray);
+    padding: 0.5rem 1rem;
+}
+.comment-form .form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/*
+ * -------------------------------------------
+ * 20. BLOG LISTING PAGE STYLES
+ * -------------------------------------------
+ */
+
+.blog-post-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog-post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+.blog-post-card .post-meta a {
+    text-decoration: none;
+    color: var(--qf-text-color);
+    font-weight: 600;
+}
+.blog-post-card .post-meta a:hover {
+    color: var(--bs-primary);
+}
+
+.blog-post-card .card-title a {
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.blog-post-card .card-title a:hover {
+    color: var(--bs-primary) !important;
+}
+
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+    /* Add any tablet-specific styles here if needed */
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    .navbar .dropdown-menu {
+        /* Position dropdowns correctly on larger screens */
+        position: absolute;
+    }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+    /* Add any larger desktop styles here if needed */
+}
